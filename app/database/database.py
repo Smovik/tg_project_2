@@ -46,3 +46,6 @@ def delete_task(task_id: int):
     with Session() as session:
         session.query(Task).filter(Task.id == task_id).delete()
         session.commit()
+
+def delete_task_new(task_id: int):
+    return "idi nahuy"
