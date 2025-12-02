@@ -1,0 +1,124 @@
+# Временные файлы редакторов
+*.swp
+*.swo
+*~
+.DS_Store
+._*
+Thumbs.db
+
+# Логи и дампы
+*.log
+*.tmp
+*.temp
+
+# Файлы IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.lock-wscript
+
+# Ruby
+*.gem
+.bundle
+.ruby-version
+
+# Java
+*.class
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# C/C++
+*.o
+*.out
+*.exe
+*.dll
+
+# Пакеты
+*.7z
+*.dmg
+*.gz
+*.iso
+*.jar
+*.rar
+*.tar
+*.zip
+
+# Базы данных
+*.db
+*.sqlite
+*.sqlite3
+
+# Окружение
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Документы
+*.pdf
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.ppt
+*.pptx
+
+# Безопасность
+*.pem
+*.key
+*.crt
+*.csr
+
+# Логи приложений
+logs/
+*.log
+
+# Билды
+build/
+dist/
+*.egg-info/
