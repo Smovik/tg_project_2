@@ -1,21 +1,6 @@
-from sqlalchemy import create_engine, Column, Integer, String, DateTime, ForeignKey
-from sqlalchemy.orm import sessionmaker, declarative_base
 from datetime import datetime
-
-Base = declarative_base()
-
-
-class Task(Base):
-    __tablename__ = "tasks"
-    id = Column(Integer, primary_key=True)
-    user_id = Column(Integer)
-    text = Column(String)
-    created_at = Column(DateTime)
-
-
-engine = create_engine("sqlite:///tasks.db")
-Base.metadata.create_all(engine)  # создаст таблицы
-Session = sessionmaker(bind=engine)
+from app.models.task import Task, User  # ← ТОЛЬКО модели!
+from app.main.database import Session
 
 
 def add_task(user_id: int, task_text: str):
@@ -46,3 +31,17 @@ def delete_task(task_id: int):
     with Session() as session:
         session.query(Task).filter(Task.id == task_id).delete()
         session.commit()
+
+
+def get_or_create_user(telegram_id: int):
+    with Session() as session:
+        user = session.query(User).filter(User.telegram_id == telegram_id).first()
+        if user:
+            return user
+        else:
+            user = User(telegram_id=telegram_id, created_at=datetime.now())
+            session.add(user)
+            session.commit()
+            session.refresh(user)
+            session.expunge(user)
+            return user

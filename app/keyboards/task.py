@@ -7,7 +7,7 @@ from aiogram.types import (
 )
 
 
-from database import get_recent_tasks
+from app.repositories.task import get_recent_tasks
 
 kbshka = ReplyKeyboardMarkup(
     keyboard=[
